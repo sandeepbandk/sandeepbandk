@@ -14,6 +14,14 @@
 
 I build data platforms for banking and healthcare. One question guides my design decisions: **If a pipeline fails halfway through, can we recover safely and prove the numbers are right?**
 
+## Open source
+
+### [PlanCheck · Collections migration checks](https://github.com/sandeepbandk/sandeepbandk/tree/main/plancheck)
+
+Two exports contain three servicing periods and the same $325 installment total. One gives an agency control two days early, drops a contact hold and changes two installments. PlanCheck detects all five differences, including the overlapping assignments.
+
+[Try the Python CLI](https://github.com/sandeepbandk/sandeepbandk/tree/main/plancheck#try-the-counterexample) · [Explore the recovery cost example](https://sandeepbandk.github.io/sandeepbandk/experience.html#economics)
+
 ## Architecture
 
 **Financial close and credit risk · Reference design**

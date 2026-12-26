@@ -1,0 +1,4 @@
+account_id,plan_id,plan_type,owner,start,end,installment_cents,hold
+A1,P1,long_term,internal,2026-01-01,2026-07-01,12500,1
+A1,P2,long_term,agency_7,2026-06-29,2027-01-01,15000,0
+A2,P3,hardship,internal,2026-01-01,2026-06-01,5000,0
