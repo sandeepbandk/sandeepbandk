@@ -14,7 +14,20 @@
 
 I’m a Principal Data Engineer at Capital One with 14 years in banking and healthcare. My work spans payments, acquisition integration, collections, credit risk and data governance. My independent AI and agentic AI studies explore how models use evidence and how to limit the actions an agent can take.
 
-## Open source
+## Flagship project · [PatchQuadrant](https://github.com/sandeepbandk/patchquadrant)
+
+[![PyPI version](https://img.shields.io/pypi/v/patchquadrant.svg)](https://pypi.org/project/patchquadrant/) [![Tests](https://github.com/sandeepbandk/patchquadrant/actions/workflows/tests.yml/badge.svg)](https://github.com/sandeepbandk/patchquadrant/actions/workflows/tests.yml)
+
+An AI agent fixed empty input and accidentally changed zero to 10. The edited tests passed. **PatchQuadrant** compares four JUnit reports to show what the original suite caught and whether the new test reproduced the bug.
+
+```sh
+python -m pip install patchquadrant==0.1.0a1
+patchquadrant --demo
+```
+
+The demo intentionally returns `BLOCK`. [Try both patches in the browser](https://sandeepbandk.github.io/sandeepbandk/#patchquadrant) · [Browse the code](https://github.com/sandeepbandk/patchquadrant) · [Find a first issue](https://github.com/sandeepbandk/patchquadrant/labels/good%20first%20issue)
+
+## More open-source tools
 
 [Download AsOfAudit (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/asofaudit.zip) · [Download PlanCheck (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/plancheck.zip) · [Terminal quickstart](https://sandeepbandk.github.io/sandeepbandk/#terminal)
 
@@ -24,7 +37,7 @@ Each tool has a dedicated repository linked below. DecisionReplay and AgentGuard
 
 A payment takes effect at 09:00 but reaches the feature store at 10:15. A model trained with that payment at 10:00 has seen the future. AsOfAudit compares recorded feature versions against effective and availability times. The included example flags four of five decisions.
 
-[Run the Python CLI](https://github.com/sandeepbandk/asofaudit#run-the-example) · [Try the interactive example](https://sandeepbandk.github.io/sandeepbandk/#cut)
+[Run the Python CLI](https://github.com/sandeepbandk/asofaudit#run-the-example) · [Try the interactive example](https://sandeepbandk.github.io/sandeepbandk/#clockDemo)
 
 ### [PlanCheck · Collections migration checks](https://github.com/sandeepbandk/plancheck)
 
