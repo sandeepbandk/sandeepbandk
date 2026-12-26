@@ -1,6 +1,14 @@
 <img src="assets/profile.svg" width="100%" alt="Sandeep Bandakinddi — Data Engineering, Cloud Architecture and Technical Leadership in Banking and Healthcare">
 
 <p align="center">
+<a href="https://www.linkedin.com/in/sandeepba/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"></a>
+<a href="docs/index.html"><img alt="Website source" src="https://img.shields.io/badge/Website_source-12675D?style=for-the-badge"></a>
+<a href="https://scholar.google.com/scholar?q=%22Sandeep+Bandakinddi%22"><img alt="Google Scholar search" src="https://img.shields.io/badge/Google_Scholar_search-3758A4?style=for-the-badge"></a>
+<a href="#proposed-talks"><img alt="Proposed talks" src="https://img.shields.io/badge/Proposed_talks-684397?style=for-the-badge"></a>
+<a href="https://github.com/sandeepbandk?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repositories-19334A?style=for-the-badge"></a>
+</p>
+
+<p align="center">
   <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
 </p>
 
@@ -8,7 +16,11 @@ I build data platforms for banking and healthcare. One question guides my design
 
 ## Architecture
 
-<img src="assets/pipeline.svg" width="100%" alt="Example pipeline from events and files through Kafka and S3 to Spark and Delta Lake, ending in reconciled totals">
+**Financial close and credit risk · Reference design**
+
+A report can balance even when individual payments are wrong. This design checks payment IDs and amounts against ledger and settlement records before releasing a new snapshot.
+
+<img src="assets/pipeline.svg" width="100%" alt="Financial platform with three input streams, governed release, quarantine and controlled replay">
 
 <details>
 <summary><b>How I onboard a new dataset</b></summary>
@@ -76,6 +88,11 @@ Test the revoked identity against dashboards, extracts and cached AI answers. Tr
 </details>
 
 [Explore the interactive portfolio source and five design scenarios](docs/index.html)
+
+## Proposed talks
+
+- **When zero variance hides missing money** · A live reconciliation failure and controlled replay.
+- **What did the model know on Tuesday?** · Reconstructing credit decisions without future information.
 
 ## Toolkit
 
