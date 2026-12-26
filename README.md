@@ -1,4 +1,4 @@
-<img src="assets/profile.svg" width="100%" alt="Sandeep Bandakinddi — Data Engineering, Cloud Architecture and Technical Leadership in Banking and Healthcare">
+<img src="assets/profile.svg" width="100%" alt="Sandeep Bandakinddi — Data Engineering, Cloud Architecture, AI and Agentic AI in Financial Services and Healthcare">
 
 <p align="center">
 <a href="https://www.linkedin.com/in/sandeepba/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"></a>
@@ -12,7 +12,7 @@
   <a href="https://sandeepbandk.github.io/sandeepbandk/experience.html"><b>Experience</b></a> · <a href="https://sandeepbandk.github.io/sandeepbandk/collections.html"><b>Collections</b></a> · <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
 </p>
 
-I’m a Principal Data Engineer at Capital One with 14 years in banking and healthcare. I build data platforms for financial services and healthcare. My projects explore how to reconcile payments, catch missing claims data and check whether AI models used information available at decision time.
+I’m a Principal Data Engineer at Capital One with 14 years in banking and healthcare. My work spans payments, acquisition integration, collections, credit risk and data governance. My independent AI and agentic AI studies explore how models use evidence and how to limit the actions an agent can take.
 
 ## Open source
 
@@ -89,7 +89,16 @@ The proposed design separates historical reporting from dispatch authority. It t
 
 [Read the study and references](https://sandeepbandk.github.io/sandeepbandk/collections.html) · [Explore the architecture](https://sandeepbandk.github.io/sandeepbandk/collections.html#design) · [Test eight event sequences](https://sandeepbandk.github.io/sandeepbandk/collections.html#experiment)
 
-## Financial risk and governance
+## Payments, acquisitions, risk and governance
+
+[Explore the interactive bank acquisition case study](https://sandeepbandk.github.io/sandeepbandk/#banking)
+
+<details>
+<summary><b>What happens when two banks use the same account ID?</b></summary>
+
+During an acquisition, a payment can land on the wrong account even though the combined ledger balances. Keep the originating bank and account ID together, validate the mapping at the payment’s effective time and reconcile each account before releasing risk reports. An AI agent can explain a mismatch using authorized evidence. Changing the account mapping requires separate approval.
+
+</details>
 
 <details>
 <summary><b>Can a balanced report still be wrong?</b></summary>
@@ -112,7 +121,7 @@ Test the revoked identity against dashboards, extracts and cached AI answers. Tr
 
 </details>
 
-[Explore the interactive portfolio source and five design scenarios](docs/index.html)
+[Explore more engineering case studies](https://sandeepbandk.github.io/sandeepbandk/#cases)
 
 ## Proposed talks
 
