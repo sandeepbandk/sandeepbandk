@@ -1,17 +1,58 @@
-# Hi, I'm Sandeep
+<img src="assets/profile.svg" width="100%" alt="Sandeep Bandakinddi — Data Engineering, Cloud Architecture and Technical Leadership in Banking and Healthcare">
 
-**Data Engineering · Cloud Architecture · Technical Leadership**
+<p align="center">
+  <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
+</p>
 
-I build data platforms for banking and healthcare. I focus on a question that matters when a pipeline fails halfway through a run — can the team recover safely and prove the numbers are right?
+I build data platforms for banking and healthcare. One question guides my design decisions: **If a pipeline fails halfway through, can we recover safely and prove the numbers are right?**
 
-## How I approach data engineering
+## Architecture
 
-- **Make onboarding repeatable.** I use YAML to define source mappings, validation rules and load strategies so teams can add datasets without copying entire pipelines.
-- **Design for recovery.** I use checkpoints, idempotent writes and reconciliation checks to replay failed batches without duplicating records.
-- **Make data traceable.** I connect source records to reporting tables through audit logs and lineage so analysts can investigate discrepancies.
-- **Help teams own what they build.** I work with engineers on design reviews, performance tuning and production support.
+<img src="assets/pipeline.svg" width="100%" alt="Example pipeline from events and files through Kafka and S3 to Spark and Delta Lake, ending in reconciled totals">
 
-## Tools I work with
+<details>
+<summary><b>How I onboard a new dataset</b></summary>
+
+I keep source mappings, load strategies and validation rules in YAML. A shared pipeline reads the configuration, checks the schema and records which version ran. Engineers can review a new source as a small configuration change.
+
+</details>
+
+<details>
+<summary><b>How I recover a failed batch</b></summary>
+
+I track each batch with a run ID and save progress after a successful write. If the write succeeds but the checkpoint fails, a retry uses stable record keys to avoid double counting. I reconcile counts and amounts before releasing the data.
+
+</details>
+
+<details>
+<summary><b>How I help teams own their pipelines</b></summary>
+
+In design reviews, I ask engineers to walk through a failure. Which alert fires? How do we trace an incorrect total to its source? Who can safely rerun the job? The answers become the recovery guide.
+
+</details>
+
+## Case study
+
+### A payment arrives after the report closes
+
+A customer pays **$250 at 11:58 PM**. The collections report closes at midnight. The payment reaches the platform at **12:04 AM**. Which day should get credit?
+
+<details>
+<summary><b>Explore the design decision</b></summary>
+
+I keep two timestamps on the payment. One tells us when it took effect under the business rules. The other tells us when the platform received it.
+
+| Question | Answer if the payment took effect at 11:58 PM |
+| --- | --- |
+| What did the midnight report show? | The original balance. The platform had yet to receive the payment. |
+| What was the corrected balance at midnight? | $250 less than the original balance. |
+| What if the event is delivered again? | The same payment ID prevents a second deduction. |
+
+I preserve the published snapshot and link the adjustment to the original payment. That gives analysts a way to explain the difference without rewriting the report.
+
+</details>
+
+## Toolkit
 
 | Area | Technologies |
 | --- | --- |
@@ -21,8 +62,4 @@ I build data platforms for banking and healthcare. I focus on a question that ma
 | Lakehouse and warehousing | Databricks, Delta Lake, Unity Catalog, Snowflake |
 | Streaming and orchestration | Kafka, Kinesis, Airflow |
 
-## A design problem I enjoy
-
-A payment arrives after the daily collections report has closed. How should the next run update the account balance while preserving the figures that yesterday’s report showed?
-
-I start by separating when the payment took effect from when the platform received it. That lets the team reconstruct what was known at reporting time and explain later corrections.
+<p align="center"><a href="https://github.com/sandeepbandk?tab=repositories">Browse my repositories ↗</a></p>
