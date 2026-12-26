@@ -18,19 +18,19 @@ I’m a Principal Data Engineer at Capital One with 14 years in banking and heal
 
 [Download AsOfAudit (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/asofaudit.zip) · [Download PlanCheck (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/plancheck.zip) · [Terminal quickstart](https://sandeepbandk.github.io/sandeepbandk/#terminal)
 
-Both Python tools live in this repository. DecisionReplay and AgentGuard Data are proposed projects with no release yet.
+Each tool has a dedicated repository linked below. DecisionReplay and AgentGuard Data are proposed projects with no release yet.
 
-### [AsOfAudit · Point-in-time feature checks](https://github.com/sandeepbandk/sandeepbandk/tree/main/asofaudit)
+### [AsOfAudit · Point-in-time feature checks](https://github.com/sandeepbandk/asofaudit)
 
 A payment takes effect at 09:00 but reaches the feature store at 10:15. A model trained with that payment at 10:00 has seen the future. AsOfAudit compares recorded feature versions against effective and availability times. The included example flags four of five decisions.
 
-[Run the Python CLI](https://github.com/sandeepbandk/sandeepbandk/tree/main/asofaudit#run-the-example) · [Try the interactive example](https://sandeepbandk.github.io/sandeepbandk/#cut)
+[Run the Python CLI](https://github.com/sandeepbandk/asofaudit#run-the-example) · [Try the interactive example](https://sandeepbandk.github.io/sandeepbandk/#cut)
 
-### [PlanCheck · Collections migration checks](https://github.com/sandeepbandk/sandeepbandk/tree/main/plancheck)
+### [PlanCheck · Collections migration checks](https://github.com/sandeepbandk/plancheck)
 
 Two exports contain three servicing periods and the same $325 installment total. One gives an agency control two days early, drops a contact hold and changes two installments. PlanCheck detects all five differences, including the overlapping assignments.
 
-[Try the Python CLI](https://github.com/sandeepbandk/sandeepbandk/tree/main/plancheck#try-the-counterexample) · [Explore the recovery cost example](https://sandeepbandk.github.io/sandeepbandk/experience.html#economics)
+[Try the Python CLI](https://github.com/sandeepbandk/plancheck#try-the-counterexample) · [Explore the recovery cost example](https://sandeepbandk.github.io/sandeepbandk/experience.html#economics)
 
 ## Healthcare AI and machine learning
 
