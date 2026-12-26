@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
+  <a href="https://sandeepbandk.github.io/sandeepbandk/experience.html"><b>Experience</b></a> · <a href="https://sandeepbandk.github.io/sandeepbandk/collections.html"><b>Collections</b></a> · <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
 </p>
 
 I build data platforms for banking and healthcare. One question guides my design decisions: **If a pipeline fails halfway through, can we recover safely and prove the numbers are right?**
@@ -53,24 +53,17 @@ The study compares allocation counts in SQL, traces the decisions affected by a 
 
 [Read the technical study](studies/allocation-audit.md) · [Run the Python and SQL example](studies/allocation_audit.py) · [Try the scenario](https://sandeepbandk.github.io/sandeepbandk/#allocation)
 
-### A payment arrives after the report closes
+### [When the ledger changes after the decision](https://sandeepbandk.github.io/sandeepbandk/collections.html)
 
-A customer pays **$250 at 11:58 PM**. The collections report closes at midnight. The payment reaches the platform at **12:04 AM**. Which day should get credit?
+**Collections · Streaming systems · Model risk · AI governance**
 
-<details>
-<summary><b>Explore the design decision</b></summary>
+A $250 payment reduces a $400 past-due balance to $150. It takes six minutes to reach the platform. In that interval, a midnight batch queues an email. A later reversal can restore the original balance while a newly recorded dispute still blocks outreach.
 
-I keep two timestamps on the payment. One tells us when it took effect under the business rules. The other tells us when the platform received it.
+**Research question.** Can a platform invalidate only affected decisions and match the results of a full portfolio replay? An account-only check misses a restriction recorded against the same person on a different account.
 
-| Question | Answer if the payment took effect at 11:58 PM |
-| --- | --- |
-| What did the midnight report show? | The original balance. The platform had yet to receive the payment. |
-| What was the corrected balance at midnight? | $250 less than the original balance. |
-| What if the event is delivered again? | A uniqueness check on the source event ID prevents a second deduction while preserving valid split payments. |
+The proposed design separates historical reporting from dispatch authority. It tracks effective and recorded time, follows dependencies through Neo4j and rechecks policy versions before handoff. A read-only LLM agent can summarize evidence for a reviewer. It cannot release an action.
 
-I preserve the published snapshot and link the adjustment to the original payment. That gives analysts a way to explain the difference without rewriting the report.
-
-</details>
+[Read the study and references](https://sandeepbandk.github.io/sandeepbandk/collections.html) · [Explore the architecture](https://sandeepbandk.github.io/sandeepbandk/collections.html#design) · [Test eight event sequences](https://sandeepbandk.github.io/sandeepbandk/collections.html#experiment)
 
 ## Financial risk and governance
 
@@ -106,6 +99,7 @@ Test the revoked identity against dashboards, extracts and cached AI answers. Tr
 
 | Area | Technologies and design patterns |
 | --- | --- |
+| AI, graphs and modernization | LLM agents, model monitoring, Neo4j, Ab Initio modernization with PySpark |
 | SQL and data modeling | SQL, Snowflake SQL, Spark SQL, BigQuery SQL, window functions, MERGE, dimensional modeling, slowly changing dimensions |
 | Snowflake | Virtual warehouses, Snowpipe, Streams and Tasks, Time Travel, query profiling, masking and row access policies |
 | Databricks | Apache Spark, PySpark, Delta Lake, Unity Catalog, Auto Loader, Change Data Feed, Databricks SQL |
