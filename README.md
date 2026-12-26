@@ -12,9 +12,15 @@
   <a href="https://sandeepbandk.github.io/sandeepbandk/experience.html"><b>Experience</b></a> · <a href="https://sandeepbandk.github.io/sandeepbandk/collections.html"><b>Collections</b></a> · <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
 </p>
 
-I build data platforms for banking and healthcare. One question guides my design decisions: **If a pipeline fails halfway through, can we recover safely and prove the numbers are right?**
+I’m a Principal Data Engineer at Capital One with 14 years in banking and healthcare. I build streaming platforms and modernize legacy data pipelines. My independent projects explore how to reconstruct what a system knew when it made a decision.
 
 ## Open source
+
+### [AsOfAudit · Point-in-time feature checks](https://github.com/sandeepbandk/sandeepbandk/tree/main/asofaudit)
+
+A payment takes effect at 09:00 but reaches the feature store at 10:15. A model trained with that payment at 10:00 has seen the future. AsOfAudit compares recorded feature versions against effective and availability times. The included example flags four of five decisions.
+
+[Run the Python CLI](https://github.com/sandeepbandk/sandeepbandk/tree/main/asofaudit#run-the-example) · [Try the interactive example](https://sandeepbandk.github.io/sandeepbandk/#cut)
 
 ### [PlanCheck · Collections migration checks](https://github.com/sandeepbandk/sandeepbandk/tree/main/plancheck)
 

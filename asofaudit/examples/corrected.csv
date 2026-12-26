@@ -1,0 +1,6 @@
+decision_id,entity,feature,decided_at,used_version
+D1,A,past_due,2026-04-01T10:00:00Z,v1
+D2,A,past_due,2026-04-01T10:15:00Z,v2
+D3,A,past_due,2026-04-01T10:30:00Z,v2
+D4,A,past_due,2026-04-01T11:30:00Z,v2
+D5,A,past_due,2026-04-01T12:30:00Z,v3
