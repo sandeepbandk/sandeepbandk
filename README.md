@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://www.linkedin.com/in/sandeepba/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"></a>
-<a href="docs/index.html"><img alt="Website source" src="https://img.shields.io/badge/Website_source-12675D?style=for-the-badge"></a>
+<a href="https://sandeepbandk.github.io/sandeepbandk/"><img alt="Website" src="https://img.shields.io/badge/Website-12675D?style=for-the-badge"></a>
 <a href="https://scholar.google.com/scholar?q=%22Sandeep+Bandakinddi%22"><img alt="Google Scholar search" src="https://img.shields.io/badge/Google_Scholar_search-3758A4?style=for-the-badge"></a>
 <a href="#proposed-talks"><img alt="Proposed talks" src="https://img.shields.io/badge/Proposed_talks-684397?style=for-the-badge"></a>
 <a href="https://github.com/sandeepbandk?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repositories-19334A?style=for-the-badge"></a>
@@ -45,6 +45,14 @@ In design reviews, I ask engineers to walk through a failure. Which alert fires?
 
 ## Case study
 
+### [Detecting misapplied payments when every dollar reconciles](studies/allocation-audit.md)
+
+Two payments land on the wrong accounts. Every payment ID and amount matches, the portfolio still totals **$1,930**, and the review queue still contains one account. Both customer decisions are wrong.
+
+The study compares allocation counts in SQL, traces the decisions affected by a correction and proposes a versioned release protocol for Databricks or Snowflake with dbt.
+
+[Read the technical study](studies/allocation-audit.md) · [Run the Python and SQL example](studies/allocation_audit.py) · [Try the scenario](https://sandeepbandk.github.io/sandeepbandk/#allocation)
+
 ### A payment arrives after the report closes
 
 A customer pays **$250 at 11:58 PM**. The collections report closes at midnight. The payment reaches the platform at **12:04 AM**. Which day should get credit?
@@ -58,7 +66,7 @@ I keep two timestamps on the payment. One tells us when it took effect under the
 | --- | --- |
 | What did the midnight report show? | The original balance. The platform had yet to receive the payment. |
 | What was the corrected balance at midnight? | $250 less than the original balance. |
-| What if the event is delivered again? | The same payment ID prevents a second deduction. |
+| What if the event is delivered again? | A uniqueness check on the source event ID prevents a second deduction while preserving valid split payments. |
 
 I preserve the published snapshot and link the adjustment to the original payment. That gives analysts a way to explain the difference without rewriting the report.
 
@@ -96,12 +104,18 @@ Test the revoked identity against dashboards, extracts and cached AI answers. Tr
 
 ## Toolkit
 
-| Area | Technologies |
+| Area | Technologies and design patterns |
 | --- | --- |
-| Languages and processing | Python, SQL, PySpark, Spark |
-| AWS | S3, Glue, EMR, Step Functions, Redshift |
-| Google Cloud | BigQuery, Dataflow, Pub/Sub, Composer |
-| Lakehouse and warehousing | Databricks, Delta Lake, Unity Catalog, Snowflake |
-| Streaming and orchestration | Kafka, Kinesis, Airflow |
+| SQL and data modeling | SQL, Snowflake SQL, Spark SQL, BigQuery SQL, window functions, MERGE, dimensional modeling, slowly changing dimensions |
+| Snowflake | Virtual warehouses, Snowpipe, Streams and Tasks, Time Travel, query profiling, masking and row access policies |
+| Databricks | Apache Spark, PySpark, Delta Lake, Unity Catalog, Auto Loader, Change Data Feed, Databricks SQL |
+| dbt | Sources, staging models, incremental models, snapshots, Jinja macros, data tests, source freshness, documentation and lineage |
+| Distributed processing | Python, PySpark, Spark Structured Streaming, partitioning, skew mitigation, shuffle tuning |
+| AWS | S3, Glue, EMR, Redshift, Lambda, Step Functions, EventBridge, Lake Formation, IAM, CloudWatch |
+| Google Cloud | BigQuery, Dataflow, Dataproc, Pub/Sub, Cloud Composer |
+| Streaming and ingestion | Kafka, Kinesis, change data capture (CDC), event-time windows, schema evolution, idempotent writes |
+| Orchestration and recovery | Apache Airflow, Step Functions, dependency management, checkpoints, backfills and replay |
+| Databases and migration | Oracle, Teradata, PostgreSQL, Hadoop, Hive, source-to-target validation |
+| Governance and reliability | Data contracts, least-privilege access, column masking, lineage, reconciliation, freshness and completeness checks |
 
 <p align="center"><a href="https://github.com/sandeepbandk?tab=repositories">Browse my repositories ↗</a></p>
