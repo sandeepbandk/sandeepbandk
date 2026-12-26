@@ -1,0 +1,4 @@
+decision_id,entity,feature,decided_at,used_version
+D01,M01,prior_admissions_30d,2026-03-05T12:00:00Z,v2
+D02,M01,prior_admissions_30d,2026-03-13T12:00:00Z,v2
+D03,M02,prior_admissions_30d,2026-03-05T12:00:00Z,v1

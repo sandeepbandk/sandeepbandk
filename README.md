@@ -12,9 +12,13 @@
   <a href="https://sandeepbandk.github.io/sandeepbandk/experience.html"><b>Experience</b></a> · <a href="https://sandeepbandk.github.io/sandeepbandk/collections.html"><b>Collections</b></a> · <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
 </p>
 
-I’m a Principal Data Engineer at Capital One with 14 years in banking and healthcare. I build streaming platforms and modernize legacy data pipelines. My independent projects explore how to reconstruct what a system knew when it made a decision.
+I’m a Principal Data Engineer at Capital One with 14 years in banking and healthcare. I build data platforms for financial services and healthcare. My projects explore how to reconcile payments, catch missing claims data and check whether AI models used information available at decision time.
 
 ## Open source
+
+[Download AsOfAudit (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/asofaudit.zip) · [Download PlanCheck (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/plancheck.zip) · [Terminal quickstart](https://sandeepbandk.github.io/sandeepbandk/#terminal)
+
+Both Python tools live in this repository. DecisionReplay and AgentGuard Data are proposed projects with no release yet.
 
 ### [AsOfAudit · Point-in-time feature checks](https://github.com/sandeepbandk/sandeepbandk/tree/main/asofaudit)
 
@@ -27,6 +31,12 @@ A payment takes effect at 09:00 but reaches the feature store at 10:15. A model 
 Two exports contain three servicing periods and the same $325 installment total. One gives an agency control two days early, drops a contact hold and changes two installments. PlanCheck detects all five differences, including the overlapping assignments.
 
 [Try the Python CLI](https://github.com/sandeepbandk/sandeepbandk/tree/main/plancheck#try-the-counterexample) · [Explore the recovery cost example](https://sandeepbandk.github.io/sandeepbandk/experience.html#economics)
+
+## Healthcare AI and machine learning
+
+- [Readmission risk and delayed claims](https://sandeepbandk.github.io/sandeepbandk/healthcare.html#claims) · Run the synthetic feature audit and identify information that arrived after discharge.
+- [Model accuracy versus review capacity](https://sandeepbandk.github.io/sandeepbandk/healthcare.html#capacity) · Change the threshold and compare recall with the number of cases a team can review.
+- [Clinical summaries and amended notes](https://sandeepbandk.github.io/sandeepbandk/healthcare.html#notes) · Test version selection, access boundaries and unsupported statements.
 
 ## Architecture
 
