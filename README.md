@@ -52,6 +52,31 @@ I preserve the published snapshot and link the adjustment to the original paymen
 
 </details>
 
+## Financial risk and governance
+
+<details>
+<summary><b>Can a balanced report still be wrong?</b></summary>
+
+Yes. Replace 24 missing $100 payments with 24 duplicate $100 payments. The row count and total both pass. Compare the frequency of each payment ID, then verify amount and currency against the ledger at the same cutoff.
+
+</details>
+
+<details>
+<summary><b>Did the credit model learn from the future?</b></summary>
+
+Rebuild the training set using only records available when the decision was made. Inject a backdated correction and check that the original score stays unchanged.
+
+</details>
+
+<details>
+<summary><b>Does revoking table access protect downstream copies?</b></summary>
+
+Test the revoked identity against dashboards, extracts and cached AI answers. Track unverified exports separately so the team can see where access remains uncertain.
+
+</details>
+
+[Explore the interactive portfolio source and five design scenarios](docs/index.html)
+
 ## Toolkit
 
 | Area | Technologies |
