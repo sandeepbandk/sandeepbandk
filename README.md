@@ -9,12 +9,34 @@
 </p>
 
 <p align="center">
-  <a href="https://sandeepbandk.github.io/sandeepbandk/experience.html"><b>Experience</b></a> · <a href="https://sandeepbandk.github.io/sandeepbandk/collections.html"><b>Collections</b></a> · <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
+  <a href="#open-source"><b>Open source</b></a> · <a href="https://sandeepbandk.github.io/sandeepbandk/experience.html"><b>Experience</b></a> · <a href="https://sandeepbandk.github.io/sandeepbandk/collections.html"><b>Collections</b></a> · <a href="#architecture"><b>Architecture</b></a>　 ·　 <a href="#case-study"><b>Case study</b></a>　 ·　 <a href="#toolkit"><b>Toolkit</b></a>　 ·　 <a href="https://github.com/sandeepbandk?tab=repositories"><b>Repositories ↗</b></a>
 </p>
 
 I’m a Principal Data Engineer at Capital One with 14 years in banking and healthcare. My work spans payments, acquisition integration, collections, credit risk and data governance. My independent AI and agentic AI studies explore how models use evidence and how to limit the actions an agent can take.
 
-## Flagship project · [PatchQuadrant](https://github.com/sandeepbandk/patchquadrant)
+## Open source
+
+### Featured public alpha · [VerdictDelta](https://github.com/sandeepbandk/verdictdelta)
+
+<a href="https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html"><img src="assets/verdictdelta.svg" width="100%" alt="VerdictDelta approval experiment. Three configurations hold the draft. Only the combined change sends it. Open the interactive dashboard."></a>
+
+[![PyPI release](https://img.shields.io/pypi/v/verdictdelta?style=flat-square)](https://pypi.org/project/verdictdelta/) [![Monthly downloads](https://img.shields.io/pypi/dm/verdictdelta?style=flat-square)](https://pypi.org/project/verdictdelta/) [![Dashboard](https://img.shields.io/badge/Explore-dashboard-12675D?style=flat-square)](https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html)
+
+**Would you ship a new model and a new approval policy together?** In my LangGraph example, each change passes on its own. Together they send a draft before review. VerdictDelta checks both the decision and the actions recorded by the test environment, including duplicate writes.
+
+[Explore the dashboard](https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html) · [Installation and examples](https://sandeepbandk.github.io/sandeepbandk/#verdictdelta) · [Source](https://github.com/sandeepbandk/verdictdelta) · [Report an issue](https://github.com/sandeepbandk/verdictdelta/issues/new)
+
+Try the offline demo with Python 3.10+. The first command after installation deliberately returns `BLOCK` (exit 1). The corrected run returns `PASS`.
+
+```sh
+python -m pip install verdictdelta==0.1.0a3
+verdictdelta demo
+verdictdelta demo --corrected
+```
+
+The core demo needs no API key. Optional integrations support [LangGraph](https://github.com/sandeepbandk/verdictdelta#langgraph-lab-and-interactive-dashboard), [Ollama and OpenAI Agents SDK](https://github.com/sandeepbandk/verdictdelta#openai-agents-sdk-and-ollama). VerdictDelta is publicly available for evaluation. It has no open-source license yet.
+
+### [PatchQuadrant](https://github.com/sandeepbandk/patchquadrant) · AI-assisted code review
 
 [![PyPI version](https://img.shields.io/pypi/v/patchquadrant.svg)](https://pypi.org/project/patchquadrant/) [![Tests](https://github.com/sandeepbandk/patchquadrant/actions/workflows/tests.yml/badge.svg)](https://github.com/sandeepbandk/patchquadrant/actions/workflows/tests.yml)
 
@@ -27,23 +49,25 @@ patchquadrant --demo
 
 The demo intentionally returns `BLOCK`. [Try both patches in the browser](https://sandeepbandk.github.io/sandeepbandk/#patchquadrant) · [Browse the code](https://github.com/sandeepbandk/patchquadrant) · [Find a first issue](https://github.com/sandeepbandk/patchquadrant/labels/good%20first%20issue)
 
-## More open-source tools
+<table><tr><td width="50%" valign="top">
 
-[Download AsOfAudit (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/asofaudit.zip) · [Download PlanCheck (ZIP)](https://sandeepbandk.github.io/sandeepbandk/downloads/plancheck.zip) · [Terminal quickstart](https://sandeepbandk.github.io/sandeepbandk/#terminal)
+**[AsOfAudit](https://github.com/sandeepbandk/asofaudit) · ML data quality**
 
-Each tool has a dedicated repository linked below. DecisionReplay and AgentGuard Data are proposed projects with no release yet.
+Catch features that arrived after a prediction. The example flags four of five decisions.
 
-### [AsOfAudit · Point-in-time feature checks](https://github.com/sandeepbandk/asofaudit)
+[Try the timeline](https://sandeepbandk.github.io/sandeepbandk/#clockDemo) · [Download ZIP](https://sandeepbandk.github.io/sandeepbandk/downloads/asofaudit.zip)
 
-A payment takes effect at 09:00 but reaches the feature store at 10:15. A model trained with that payment at 10:00 has seen the future. AsOfAudit compares recorded feature versions against effective and availability times. The included example flags four of five decisions.
+</td><td width="50%" valign="top">
 
-[Run the Python CLI](https://github.com/sandeepbandk/asofaudit#run-the-example) · [Try the interactive example](https://sandeepbandk.github.io/sandeepbandk/#clockDemo)
+**[PlanCheck](https://github.com/sandeepbandk/plancheck) · Collections migration**
 
-### [PlanCheck · Collections migration checks](https://github.com/sandeepbandk/plancheck)
+Find changes in payment dates, contact holds and agency ownership even when installment totals match.
 
-Two exports contain three servicing periods and the same $325 installment total. One gives an agency control two days early, drops a contact hold and changes two installments. PlanCheck detects all five differences, including the overlapping assignments.
+[Try the CLI](https://github.com/sandeepbandk/plancheck#try-the-counterexample) · [Download ZIP](https://sandeepbandk.github.io/sandeepbandk/downloads/plancheck.zip)
 
-[Try the Python CLI](https://github.com/sandeepbandk/plancheck#try-the-counterexample) · [Explore the recovery cost example](https://sandeepbandk.github.io/sandeepbandk/experience.html#economics)
+</td></tr></table>
+
+[Terminal quickstart](https://sandeepbandk.github.io/sandeepbandk/#terminal) · [All repositories](https://github.com/sandeepbandk?tab=repositories)
 
 ## Healthcare AI and machine learning
 

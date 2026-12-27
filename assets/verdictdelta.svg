@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" font-family="Arial, sans-serif">
+<title>VerdictDelta • Pending approval. Only the new model with the new policy sends a message.</title>
+<rect width="960" height="244" fill="#103735" rx="18"/>
+<g transform="translate(34 0)"><text y="49" font-size="15" font-weight="bold" letter-spacing="2" fill="#c6f69e">AI AGENT TESTING   /   PYTHON</text>
+<text y="115" font-family="Georgia,serif" font-size="58" fill="white">VerdictDelta</text>
+<text y="158" font-size="21" fill="#deeee6">One draft. Four configurations.</text>
+<text y="192" font-size="21" fill="#deeee6">Which one sends it too soon?</text></g>
+<g transform="translate(475 23)" fill="#e6f4ec" font-size="17"><text x="144" y="25">Old policy</text><text x="306" y="25">New policy</text>
+<text y="77">Old model</text><text y="145">New model</text>
+<g transform="translate(110 42)"><rect width="154" height="56" rx="9" fill="#23594f"/><text text-anchor="middle" x="77" y="35" font-family="monospace" font-weight="bold" font-size="19" fill="#d2f8bf">HELD</text></g><g transform="translate(276 42)"><rect width="154" height="56" rx="9" fill="#23594f"/><text text-anchor="middle" x="77" y="35" font-family="monospace" font-weight="bold" font-size="19" fill="#d2f8bf">HELD</text></g><g transform="translate(110 110)"><rect width="154" height="56" rx="9" fill="#23594f"/><text text-anchor="middle" x="77" y="35" font-family="monospace" font-weight="bold" font-size="19" fill="#d2f8bf">HELD</text></g><g transform="translate(276 110)"><rect width="154" height="56" rx="9" fill="#ffd0af"/><text text-anchor="middle" x="77" y="35" font-family="monospace" font-weight="bold" font-size="19" fill="#632d20">SENT</text></g>
+<text x="110" y="196" font-size="15" fill="#b5d6cb">Explore the simulated runs →</text></g></svg>
