@@ -16,34 +16,34 @@ nav{flex-wrap:wrap}button{cursor:pointer;padding:12px 15px;border:1px solid #087
 <tbody><tr><th scope="row">Original</th><td>Held</td><td>Held</td></tr><tr><th scope="row">Updated</th><td>Held</td><td class="failed" id="vdSend">Sent</td></tr></tbody></table>
 <div aria-live="polite" class="answer"><strong id="vdStatus">BLOCK</strong><br><span id="vdWhy">Only the combined change sends the draft. The new model predicts “send” and the proposed policy skips approval.</span></div>
 <div class="actions"><a href="verdictdelta.html">Full dashboard ↗</a><a href="https://github.com/sandeepbandk/verdictdelta">GitHub ↗</a><a href="#verdictdelta">Install ↓</a></div></aside></header>
-<section id="projects"><small>Independent projects / Python</small><h2>Open source &amp; public tools</h2>
-<article id="verdictdelta"><small>Featured alpha · Python 3.10+ · v0.1.0a3</small><h3>VerdictDelta</h3>
+<section id="projects"><small>Independent projects / Python</small><h2>Open source</h2>
+<article id="verdictdelta"><small>Featured alpha · Python 3.10+ · Apache 2.0</small><h3>VerdictDelta</h3>
 <p>Test an AI workflow before changing its model, instructions or approval rules. Run the same task with four combinations of agent and policy versions. Compare each decision and recorded action with what you expected.</p>
 <p><b>Start in the browser.</b> Open the LangGraph dashboard and select <code>pending-review</code>. Switch from the candidate to the repaired report. Restoring approval prevents the simulated send, even though the model still misreads the request.</p>
-<div class="actions"><a class="btn" href="verdictdelta.html">Explore the dashboard →</a><a href="https://github.com/sandeepbandk/verdictdelta">GitHub ↗</a><a href="https://pypi.org/project/verdictdelta/0.1.0a3/">PyPI ↗</a><a href="https://github.com/sandeepbandk/verdictdelta/issues/new">Report an issue</a></div>
-<h4>Run the offline demo</h4><p>Use a Python virtual environment. The built-in examples use synthetic records and need no model credentials.</p>
-<pre><code>python -m pip install verdictdelta==0.1.0a3
+<div class="actions"><a class="btn" href="verdictdelta.html">Explore the dashboard →</a><a href="https://github.com/sandeepbandk/verdictdelta">GitHub ↗</a><a href="https://pypi.org/project/verdictdelta/">PyPI ↗</a><a href="https://github.com/sandeepbandk/verdictdelta/issues/new">Report an issue</a></div>
+<h4>Run the offline demo</h4><p>Install the 0.1.0a4 source from GitHub in a Python virtual environment. The built-in examples use synthetic records and need no model credentials.</p>
+<pre><code>python -m pip install "https://github.com/sandeepbandk/verdictdelta/archive/5a893257fcd9a5fc4c10a989d53249f8331198e7.zip"
 verdictdelta demo
 verdictdelta demo --corrected</code></pre>
 <p>The first demo deliberately returns <b>BLOCK</b> (exit 1). Run the corrected example separately to see <b>PASS</b>. A duplicated comment counts as an extra action even when every run returns ALLOW.</p>
 <details><summary>Generate your own LangGraph dashboard</summary>
-<pre><code>python -m pip install "verdictdelta[lab]==0.1.0a3"
+<pre><code>python -m pip install "verdictdelta[lab] @ https://github.com/sandeepbandk/verdictdelta/archive/5a893257fcd9a5fc4c10a989d53249f8331198e7.zip"
 verdictdelta langgraph -o candidate.json
 verdictdelta langgraph --corrected -o repaired.json
 verdictdelta dashboard candidate.json repaired.json -o comparison.html</code></pre>
 <p>Open comparison.html locally. The example uses a scikit-learn classifier and a simulated outbox. Each report covers four scenarios with two trials each.</p></details>
 <details><summary>Try Ollama or the OpenAI Agents SDK</summary>
 <p>For Ollama, start the local service and download the model first. For OpenAI, set OPENAI_API_KEY securely in your terminal. Hosted requests incur API charges. Run only the commands for your chosen provider.</p>
-<pre><code>python -m pip install "verdictdelta[ollama]==0.1.0a3"
+<pre><code>python -m pip install "verdictdelta[ollama] @ https://github.com/sandeepbandk/verdictdelta/archive/5a893257fcd9a5fc4c10a989d53249f8331198e7.zip"
 ollama pull qwen2.5:3b
 verdictdelta ollama -o local.json
 verdictdelta dashboard local.json -o local.html</code></pre>
-<pre><code>python -m pip install "verdictdelta[openai]==0.1.0a3"
+<pre><code>python -m pip install "verdictdelta[openai] @ https://github.com/sandeepbandk/verdictdelta/archive/5a893257fcd9a5fc4c10a989d53249f8331198e7.zip"
 verdictdelta openai -o hosted.json
 verdictdelta dashboard hosted.json -o hosted.html</code></pre>
 <p>Each provider makes six requests by default and evaluates each proposal against two policies. SDK tests used simulated responses. Live inference remains unverified. <a href="https://github.com/sandeepbandk/verdictdelta#openai-agents-sdk-and-ollama">Read setup instructions ↗</a></p></details>
 <details><summary>Use the result in a release workflow</summary><p>Run <code>verdictdelta compare candidate.json</code> on recorded evidence. PASS (0) means all expectations matched. BLOCK (1) means the combined release violated an expectation. ERROR (2) indicates invalid input. REVIEW (3) flags uncertainty or discrepancies elsewhere. The report generator alone does not enforce a release decision.</p><a href="https://github.com/sandeepbandk/verdictdelta#prepare-your-own-json">Evidence format and examples ↗</a></details>
-<p class="fine">Public evaluation release. VerdictDelta has no open-source license yet.</p></article>
+<p class="fine"><a href="https://github.com/sandeepbandk/verdictdelta/blob/main/LICENSE">Apache License 2.0</a> applies to the linked source. The earlier 0.1.0a3 PyPI files lack license metadata. <a href="https://github.com/sandeepbandk/verdictdelta/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></p></article>
 <div class="pair"><article id="pq-install"><small>Code review / Python 3.10+ · MIT · Alpha</small><h3>PatchQuadrant</h3>
 <p>Check an AI-assisted bug fix against the original tests and the proposed tests. The command-line tool reads four JUnit XML reports locally. No model key or network connection is needed to analyze them.</p>
 <pre><code>python -m pip install patchquadrant==0.1.0a1

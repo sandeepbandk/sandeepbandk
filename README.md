@@ -16,25 +16,25 @@ I’m a Principal Data Engineer at Capital One with 14 years in banking and heal
 
 ## Open source
 
-### Featured public alpha · [VerdictDelta](https://github.com/sandeepbandk/verdictdelta)
+### Featured project · [VerdictDelta](https://github.com/sandeepbandk/verdictdelta)
 
 <a href="https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html"><img src="assets/verdictdelta.svg" width="100%" alt="VerdictDelta approval experiment. Three configurations hold the draft. Only the combined change sends it. Open the interactive dashboard."></a>
 
-[![PyPI release](https://img.shields.io/pypi/v/verdictdelta?style=flat-square)](https://pypi.org/project/verdictdelta/) [![Monthly downloads](https://img.shields.io/pypi/dm/verdictdelta?style=flat-square)](https://pypi.org/project/verdictdelta/) [![Dashboard](https://img.shields.io/badge/Explore-dashboard-12675D?style=flat-square)](https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-12675D?style=flat-square)](https://github.com/sandeepbandk/verdictdelta/blob/main/LICENSE) [![PyPI release](https://img.shields.io/pypi/v/verdictdelta?style=flat-square)](https://pypi.org/project/verdictdelta/) [![Monthly downloads](https://img.shields.io/pypi/dm/verdictdelta?style=flat-square)](https://pypi.org/project/verdictdelta/) [![Dashboard](https://img.shields.io/badge/Explore-dashboard-12675D?style=flat-square)](https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html)
 
 **Would you ship a new model and a new approval policy together?** In my LangGraph example, each change passes on its own. Together they send a draft before review. VerdictDelta checks both the decision and the actions recorded by the test environment, including duplicate writes.
 
 [Explore the dashboard](https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html) · [Installation and examples](https://sandeepbandk.github.io/sandeepbandk/#verdictdelta) · [Source](https://github.com/sandeepbandk/verdictdelta) · [Report an issue](https://github.com/sandeepbandk/verdictdelta/issues/new)
 
-Try the offline demo with Python 3.10+. The first command after installation deliberately returns `BLOCK` (exit 1). The corrected run returns `PASS`.
+Try the Apache-licensed 0.1.0a4 source with Python 3.10+. The first command after installation deliberately returns `BLOCK` (exit 1). The corrected run returns `PASS`.
 
 ```sh
-python -m pip install verdictdelta==0.1.0a3
+python -m pip install "https://github.com/sandeepbandk/verdictdelta/archive/5a893257fcd9a5fc4c10a989d53249f8331198e7.zip"
 verdictdelta demo
 verdictdelta demo --corrected
 ```
 
-The core demo needs no API key. Optional integrations support [LangGraph](https://github.com/sandeepbandk/verdictdelta#langgraph-lab-and-interactive-dashboard), [Ollama and OpenAI Agents SDK](https://github.com/sandeepbandk/verdictdelta#openai-agents-sdk-and-ollama). VerdictDelta is publicly available for evaluation. It has no open-source license yet.
+The core demo needs no API key. Optional integrations support [LangGraph](https://github.com/sandeepbandk/verdictdelta#langgraph-lab-and-interactive-dashboard), [Ollama and OpenAI Agents SDK](https://github.com/sandeepbandk/verdictdelta#openai-agents-sdk-and-ollama). [Apache 2.0 license](https://github.com/sandeepbandk/verdictdelta/blob/main/LICENSE) · [Contribute](https://github.com/sandeepbandk/verdictdelta/blob/main/CONTRIBUTING.md)
 
 ### [PatchQuadrant](https://github.com/sandeepbandk/patchquadrant) · AI-assisted code review
 
